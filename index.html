@@ -1,8 +1,14 @@
 <!doctype html>
-<html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Insider Clusters</title>
+<html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Insiders buying their own stock</title>
+<meta name='description' content='Nine US companies where 3 or more executives or directors bought shares with their own money within 30 days of each other. See who bought, how much they paid, and where the stock is now.'>
+<meta property='og:title' content='Insiders buying their own stock'>
+<meta property='og:description' content='Nine US companies where 3 or more executives or directors bought shares with their own money within 30 days of each other. See who bought, how much they paid, and where the stock is now.'>
+<meta property='og:type' content='website'>
+<meta property='og:image' content='https://renders.heyseal.ai/deliverables/3af6dff4-961b-47d5-840c-77eaf506f998/74257396-97dc-428b-a1f1-b52c1edd8369.png'><meta property='og:image:type' content='image/png'><meta property='og:image:width' content='1200'><meta property='og:image:height' content='630'><meta property='og:image:alt' content='Insiders buying their own stock'>
+<meta name='twitter:card' content='summary_large_image'><meta name='twitter:image' content='https://renders.heyseal.ai/deliverables/3af6dff4-961b-47d5-840c-77eaf506f998/74257396-97dc-428b-a1f1-b52c1edd8369.png'>
 <style>
 :root{--g:#21ce99;--r:#f45531;--t:#1b1b1d;--m:#6f7780;--h:#e3e9ed}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}
 body{margin:0;background:#fff;color:var(--t);font:15px/1.4 -apple-system,BlinkMacSystemFont,Helvetica Neue,Arial,sans-serif;overflow-x:hidden}
 i,em{font-style:normal}s,u{text-decoration:none}button{font:inherit;color:inherit;background:#fff;cursor:pointer}
 .nav{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--h)}
@@ -17,59 +23,70 @@ i,em{font-style:normal}s,u{text-decoration:none}button{font:inherit;color:inheri
 #res button:hover{background:#f4f8f9}#res b,#res i{display:block}#res i{font-size:12px;color:var(--m)}
 .sum{display:flex;gap:26px;margin-left:auto}.sum b{display:block;font-size:16px}.sum span{font-size:12px;color:var(--m)}
 .wrap{max-width:1080px;margin:auto;padding:20px 20px 48px}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.bar h3{margin:0;font-size:13px;color:var(--m);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.pt{font-size:26px;line-height:1.2;font-weight:700;margin:4px 0 6px;letter-spacing:-.01em}.lede{color:var(--m);margin:0 0 22px;max-width:640px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;margin-bottom:12px;flex-wrap:wrap}
+.bar h3,.ph{margin:0;font-size:13px;color:var(--m);font-weight:600;text-transform:uppercase;letter-spacing:.06em}.ph{margin:22px 0 6px}
 .seg{display:flex;border:1px solid var(--h);border-radius:4px;overflow:hidden}
 .seg button{border:0;padding:6px 11px;font-size:13px;color:var(--m);transition:background .2s,color .2s}.seg button+button{border-left:1px solid var(--h)}.seg button.on{background:var(--g);color:#fff;font-weight:600}
 #chips{display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:2px 20px 14px;scrollbar-width:none}#chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;min-width:132px;text-align:left;border:1px solid var(--h);border-radius:6px;padding:12px;display:grid;gap:3px;transition:border-color .2s,box-shadow .2s,transform .2s}
+.chip{flex:0 0 auto;min-width:164px;text-align:left;border:1px solid var(--h);border-radius:6px;padding:12px;display:grid;gap:3px;transition:border-color .2s,box-shadow .2s,transform .2s}
 .chip:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(0,0,0,.07)}
 .chip.on{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
-.chip b{font-size:16px}.chip i{font-size:12px;color:var(--m)}.chip em{font-size:13px;font-weight:600}
+.chip b{font-size:16px}.chip i{font-size:12px;color:var(--m)}.chip em{font-size:12.5px;font-weight:600}
 .fc{display:flex;margin-bottom:4px}.fc .av{width:28px;height:28px;font-size:10px;border:2px solid #fff}.fc .av+.av{margin-left:-9px}
 .av{width:52px;height:52px;border-radius:50%;background:#e4f9f2;color:#0e9f73;font-weight:700;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
 .av img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
 #res .av{width:32px;height:32px;font-size:11px}
 .up{color:#0fb37f}.dn{color:var(--r)}.none{color:var(--m);margin:8px 0}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:48px;grid-template-areas:'a s' 'b s';opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
-.grid.in{opacity:1;transform:none}.na,.na *{transition:none!important}
+.grid.in{opacity:1;transform:none}
 #a{grid-area:a;min-width:0}#side{grid-area:s}#b{grid-area:b;min-width:0}
-.tk{font-size:13px;color:var(--m)}h1{margin:2px 0 8px;font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-.01em}
+.tk{font-size:13px;color:var(--m)}.cn{margin:2px 0 6px;font-size:30px;line-height:1.15;font-weight:600;letter-spacing:-.01em}.say{font-size:16px;margin:0}
 .pxr{font-size:34px;font-weight:500;letter-spacing:-.01em}.dl{font-size:14px;font-weight:600;margin-top:2px}
-.chart{margin-top:14px;touch-action:pan-y;cursor:crosshair}.chart svg{display:block;width:100%;height:auto;overflow:visible}
-.ln{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease}.in .ln{stroke-dashoffset:0}
-.avg{stroke:#9aa4ab;stroke-width:1.5;stroke-dasharray:3 6}.cur{stroke:#c3ccd2;stroke-width:1.5}
-.dot{fill:#fff;stroke:var(--g);stroke-width:3;opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .4s,transform .4s cubic-bezier(.3,1.5,.5,1)}
-.in .dot{opacity:1;transform:none}.dot.off{stroke:#cfd7dc}.dot.sel{fill:var(--g)}
-.ax,.rg{display:flex;justify-content:space-between;font-size:12px;color:var(--m);margin-top:6px}
-.lg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--m);margin-top:10px}.lg span{display:flex;align-items:center;gap:6px}
-.lg b{display:inline-block}.k1{width:16px;height:2.5px;border-radius:2px}.k2{width:10px;height:10px;border-radius:50%;border:2.5px solid var(--g)}.k3{width:16px;border-top:2px dashed #9aa4ab}
-h2{font-size:20px;font-weight:700;margin:38px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--h)}h2 small{font-size:14px;color:var(--m);font-weight:500;margin-left:4px}
+.chart{position:relative;margin-top:10px;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}.chart svg{display:block;overflow:visible}
+.gl{stroke:#eef2f4;stroke-width:1}.tx{font-size:11px;fill:#6f7780}.al{font-size:11px;fill:#4f585f;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.ln{fill:none;stroke:#1b1b1d;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease}.in .ln{stroke-dashoffset:0}
+.avg{stroke:#7d878e;stroke-width:1.5;stroke-dasharray:4 5}.cur{stroke:#aab4ba;stroke-width:1}.cdot{fill:#1b1b1d;stroke:#fff;stroke-width:2}
+.dot{opacity:0;transition:opacity .4s}.in .dot{opacity:1}
+.dot circle{fill:#21ce99;fill-opacity:.6;stroke:#fff;stroke-width:1.5}.dot text{font-size:10px;font-weight:700;fill:#07563f;pointer-events:none}
+.dot.off circle{fill:#b8c2c8}.dot.off text{fill:#fff}.dot.sel circle{fill-opacity:1;stroke:#1b1b1d;stroke-width:2}.dot.pin circle{stroke:#1b1b1d;stroke-width:2}
+.tip{position:absolute;z-index:5;background:#fff;border:1px solid var(--h);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:12px;font-size:13px;pointer-events:none;cursor:default}
+.tip.pin{pointer-events:auto}.tip.xh{padding:3px 9px;font-size:12px;white-space:nowrap;border-radius:12px;box-shadow:none;color:var(--m)}.tip.xh b{color:var(--t)}
+.tip .av{width:36px;height:36px;font-size:12px}.tip .who i{font-size:12px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin-top:10px}.kv i{color:var(--m)}.kv b{text-align:right}
+.th{display:block;margin-bottom:6px}.tr{display:flex;gap:10px;align-items:center;width:100%;border:0;border-top:1px solid var(--h);padding:7px 0;text-align:left;background:none}
+.rg{display:flex;justify-content:space-between;font-size:12px;color:var(--m);margin-top:6px}
+.lg{display:grid;gap:6px;font-size:12.5px;color:var(--m);margin-top:12px}.lg span{display:flex;align-items:center;gap:8px}
+.lg b{display:inline-block;flex:none}.k1{width:16px;height:2.5px;border-radius:2px;background:var(--t)}.k2{width:11px;height:11px;border-radius:50%;background:var(--g);opacity:.7;margin:0 2.5px}.k3{width:16px;border-top:2px dashed #7d878e}
+.hint{font-size:12.5px;color:var(--m);margin:8px 0 0}
+h2{font-size:20px;font-weight:700;margin:38px 0 18px;padding-bottom:14px;border-bottom:1px solid var(--h)}h2 small{font-size:14px;color:var(--m);font-weight:500;margin-left:4px}h2+.hint{margin:-8px 0 14px}
 .card{position:sticky;top:84px;border:1px solid var(--h);border-radius:6px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05)}
 .lb{font-size:13px;color:var(--m)}.big{font-size:30px;font-weight:600;margin:2px 0 10px}
-.card dl{margin:0}.card dl div{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--h);font-size:14px}.card dt{color:var(--m)}.card dd{margin:0;font-weight:600}
+.card dl{margin:0}.card dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--h);font-size:14px}.card dt{color:var(--m)}.card dd{margin:0;font-weight:600;text-align:right;white-space:nowrap}
 .btn{display:block;margin-top:14px;background:var(--g);color:#fff;text-align:center;font-weight:700;font-size:14px;padding:13px;border-radius:4px;text-decoration:none;transition:filter .2s,transform .2s}.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.pp{position:relative;padding-top:34px}.bars{position:relative;height:120px;display:flex;align-items:flex-end;gap:3px}
-.bars i{flex:1;background:var(--h);border-radius:2px 2px 0 0;transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.2,.8,.2,1)}.in .bars i{transform:none}.bars i.f{background:var(--g)}
-.bars u{position:absolute;top:-8px;bottom:0;width:2px;margin-left:-1px;background:var(--t)}.bars u.a{background:none;border-left:2px dashed #7d878e;top:0;bottom:-8px}
+.pp{position:relative;padding-top:34px}.bars{position:relative;height:120px;display:flex;align-items:flex-end;gap:3px;touch-action:pan-y;cursor:pointer}
+.bars i{flex:1;background:var(--h);border-radius:2px 2px 0 0;transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.2,.8,.2,1)}.in .bars i{transform:none}.bars i.f{background:var(--g)}.bars i.h{background:#0b8a63}
+.bars u{position:absolute;top:-8px;bottom:0;width:2px;margin-left:-1px;background:var(--t);pointer-events:none}.bars u.a{background:none;border-left:2px dashed #7d878e;top:0;bottom:-8px}
 .mk{position:absolute;top:4px;transform:translateX(-50%);font-size:13px;font-weight:700;white-space:nowrap}.mk.bot{position:relative;top:0;display:inline-block;margin-top:12px;color:var(--m)}
+#bi{font-size:13.5px;font-weight:600;color:var(--t);margin-top:12px;min-height:19px}
 .ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
 .pc{display:block;width:100%;text-align:left;border:1px solid var(--h);border-radius:6px;padding:14px;transition:border-color .2s,box-shadow .2s,transform .2s}
 .pc:hover{box-shadow:0 4px 14px rgba(0,0,0,.07);transform:translateY(-1px)}.pc.on{border-color:var(--g);box-shadow:inset 0 0 0 1px var(--g)}
 .row{display:flex;gap:12px;align-items:center}.who{flex:1;min-width:0}.who b,.who i,.amt b,.amt i{display:block}.who i,.amt i{font-size:12.5px;color:var(--m)}.amt{text-align:right;white-space:nowrap}.amt b{font-size:16px}
-.meter{display:block;height:4px;background:#eef2f4;border-radius:2px;margin:12px 0 8px;overflow:hidden}.meter s{display:block;height:100%;background:var(--g);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.2,.8,.2,1) .15s}.in .meter s{transform:none}
+.meter{display:block;height:4px;background:#eef2f4;border-radius:2px;margin:12px 0 8px;overflow:hidden}.meter s{display:block;height:100%;background:var(--g);border-radius:2px}
 .meta{display:block;font-size:12.5px;color:var(--m)}
-.tb{display:block;margin-top:10px;border-top:1px solid var(--h)}.tb>span{display:grid;grid-template-columns:1fr 1.2fr 1fr auto;gap:6px;padding:7px 0;font-size:13px;border-bottom:1px solid var(--h)}.tb>span:last-child{border:0;padding-bottom:0}.tb i{color:var(--m)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}.tile{border:1px solid var(--h);border-radius:4px;padding:12px}.tile b{display:block;font-size:18px}.tile span{font-size:12px;color:var(--m)}
+.tb{display:block;margin-top:10px;border-top:1px solid var(--h)}.tb>span{display:grid;grid-template-columns:1fr 1.2fr 1fr auto;gap:6px;padding:7px 0;font-size:13px;border-bottom:1px solid var(--h)}.tb>span:last-child{border:0;padding-bottom:0}.tb i{color:var(--m)}.tb .hd{font-size:11.5px;color:var(--m)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.tile{border:1px solid var(--h);border-radius:4px;padding:12px}.tile b{display:block;font-size:18px}.tile span{display:block;font-size:13px;font-weight:600}.tile i{display:block;font-size:11.5px;color:var(--m);margin-top:2px}
 .note{font-size:12px;color:var(--m);margin:10px 0 0}
 footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--h);font-size:12px;color:var(--m)}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:'a' 's' 'b'}.card{position:static;margin-top:24px}.sum{flex-basis:100%;margin:0;justify-content:space-between}.nav .in{gap:10px 14px;padding:10px 16px}.wrap{padding:16px 16px 40px}#chips{margin:0 -16px;padding:2px 16px 14px}h1{font-size:25px}.pxr{font-size:30px}.logo b{display:none}}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:'a' 's' 'b'}.card{position:static;margin-top:24px}.sum{flex-basis:100%;margin:0;justify-content:space-between}.nav .in{gap:10px 14px;padding:10px 16px}.wrap{padding:16px 16px 40px}#chips{margin:0 -16px;padding:2px 16px 14px}.cn{font-size:25px}.pt{font-size:22px}.pxr{font-size:30px}.logo b{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
-<header class='nav'><div class='in'><a class='logo' href='#'><svg width='26' height='26' viewBox='0 0 26 26'><circle cx='13' cy='13' r='13' fill='#21ce99'/><circle cx='9' cy='15' r='3' fill='#fff'/><circle cx='16' cy='10' r='3' fill='#fff'/><circle cx='17' cy='17' r='2' fill='#fff'/></svg><b>Clusters</b></a><div class='srch'><svg width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='#6f7780' stroke-width='1.8'><circle cx='7' cy='7' r='5'/><path d='M11 11l4 4'/></svg><input id='q' type='search' placeholder='Search ticker or insider' autocomplete='off' aria-label='Search'><div id='res' hidden></div></div><div class='sum'><div><b id='s1'>0</b><span>clusters</span></div><div><b id='s2'>0</b><span>insiders</span></div><div><b id='s3'>$0</b><span>bought</span></div></div></div></header>
-<main class='wrap'><div class='bar'><h3>Clusters</h3><div class='seg' id='seg'><button data-s='tot' class='on'>$ bought</button><button data-s='n'>Insiders</button><button data-s='d'>vs cost</button></div></div><div id='chips'></div>
+<header class='nav'><div class='in'><a class='logo' href='#'><svg width='26' height='26' viewBox='0 0 26 26'><circle cx='13' cy='13' r='13' fill='#21ce99'/><circle cx='9' cy='15' r='3' fill='#fff'/><circle cx='16' cy='10' r='3' fill='#fff'/><circle cx='17' cy='17' r='2' fill='#fff'/></svg><b>Insider buys</b></a><div class='srch'><svg width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='#6f7780' stroke-width='1.8'><circle cx='7' cy='7' r='5'/><path d='M11 11l4 4'/></svg><input id='q' type='search' placeholder='Search a company or a person' autocomplete='off' aria-label='Search a company or a person'><div id='res' hidden></div></div><div class='sum'><div><b id='s1'>0</b><span>companies</span></div><div><b id='s2'>0</b><span>insiders who bought</span></div><div><b id='s3'>$0</b><span>spent in total</span></div></div></div></header>
+<main class='wrap'><h1 class='pt'>Insiders buying their own stock</h1><p class='lede'>Companies where 3 or more executives or directors bought shares with their own money within 30 days of each other.</p>
+<div class='bar'><h3>Pick a company</h3><div class='seg' id='seg'><button data-s='tot' class='on'>Most money</button><button data-s='n'>Most insiders</button><button data-s='d'>Biggest gain</button></div></div><div id='chips'></div>
 <div class='grid' id='det'><section id='a'></section><aside id='side'></aside><section id='b'></section></div>
-<footer>Form 4 filings and prices through the Nov 25, 2026 close. Fundamentals pulled Nov 27, 2026. Photos from company sites and Wikimedia Commons.</footer></main>
+<footer>Purchases come from the reports insiders must file with the SEC (Form 4). Prices run through the Nov 25, 2026 close. Company basics pulled Nov 27, 2026. Photos from company sites and Wikimedia Commons.</footer></main>
 <script>
 const D=['09-28','09-29','09-30','10-01','10-02','10-05','10-06','10-07','10-08','10-09','10-12','10-13','10-14','10-15','10-16','10-19','10-20','10-21','10-22','10-23','10-26','10-27','10-28','10-29','10-30','11-02','11-03','11-04','11-05','11-06','11-09','11-10','11-11','11-12','11-13','11-16','11-17','11-18','11-19','11-20','11-23','11-24','11-25'];
 const DR='Director',B='https://renders.heyseal.ai/deliverables/3af6dff4-961b-47d5-840c-77eaf506f998/';
@@ -96,7 +113,7 @@ b:[['Cecil W. Jones',DR,'11-18',3800,199690],['Jim Crotwell','Chief Risk Officer
 {t:'BBT',n:'Beacon Financial Corp.',ind:'Savings institutions',cap:'$2.6B',g:75.5,nm:30.5,roe:10.2,pe:10.0,
 p:[27.81,27.74,27.99,28.1,28.34,28.13,27.93,27.31,27.48,27.19,27.3,27.27,27.09,27.49,27.5,27.36,27.9,28,29.95,30.07,30.86,30.71,30.38,30.66,30.62,31.57,30.85,31.34,30.6,30.6,30.67,31.01,30.94,30.68,30.76,30.81,30.52,30.2,30.1,29.36,29.97,30.27,30.63],
 b:[['Thomas J. Hollister',DR,'10-26',3450,104983.5],['Mary Anne Callahan',DR,'10-28',3200,96672],['Sumant S. Pustake','Chief Operating Officer','11-23',1679,50034.2],['Karyn Polito',DR,'10-26',1000,30680],['Eric S. Rosengren',DR,'10-28',700,21168],['Nina A. Charnley',DR,'10-30',350,10699.5],['Margaret Boles Fitzgerald',DR,'10-27',329,10123.33],['William H. Hughes III',DR,'10-29',200,6146]]},
-{t:'KMT',n:'Kennametal Inc.',ind:'Machine tools',cap:'$1.7B',g:32.5,nm:22.5,roe:32.4,pe:3.0,note:'P/E and ROE checked against the Sep 30 10-Q. Trailing profit includes about $323M of raw-material price timing in one quarter.',
+{t:'KMT',n:'Kennametal Inc.',ind:'Machine tools',cap:'$1.7B',g:32.5,nm:22.5,roe:32.4,pe:3.0,note:'These two ratios were checked against the company report for the quarter ended Sep 30. The past year of profit includes about $323M from raw-material price timing in one quarter, which makes the stock look cheaper than usual.',
 p:[31.8,31.01,30.74,31.67,32.6,32.86,33.41,32.27,31.71,31.92,31.64,31.32,30.9,30.99,30.79,30.62,31.21,31.11,29.59,29.46,29.76,29.87,29.76,30.18,29.1,30.72,30.53,26.28,23.22,23,24.18,24.03,24.59,24.26,23.99,23.26,23.04,22.55,22.25,21.29,23.17,22.68,22.57],
 b:[['Sanjay Chowbey','President and CEO','11-05',7000,165368],['Sanjay Chowbey','President and CEO','11-20',3000,64440],['Patrick S. Watson','Vice President and CFO','11-06',2000,47000],['Joseph Alvarado',DR,'11-23',2000,45700]]},
 {t:'NGS',n:'Natural Gas Services Group',ind:'Oil and gas field services',cap:'$364M',g:24.2,nm:9.8,roe:6.8,pe:18.1,
@@ -107,41 +124,73 @@ const $=i=>document.getElementById(i),MO={'09':'Sep','10':'Oct','11':'Nov'};
 const dl=s=>MO[s.slice(0,2)]+' '+(+s.slice(3));
 const usd=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e4?'$'+Math.round(v/1e3)+'K':'$'+(v/1e3).toFixed(1)+'K';
 const px=v=>'$'+v.toFixed(2),pct=v=>(v>=0?'+':'')+v.toFixed(1)+'%',num=v=>v.toLocaleString('en-US');
+const rel=d=>Math.abs(d).toFixed(1)+'% '+(d>=0?'above':'below');
+const LAST=dl(D[D.length-1]),BI='Tap or hover a green bar to see how much was bought at that price.';
 const RM=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-const S={t:'COHR',p:null,sort:'tot',q:''};
+const S={t:'COHR',p:null,sort:'tot',q:''};let K=null;
 C.forEach(c=>{c.tot=c.b.reduce((s,b)=>s+b[4],0);c.sh=c.b.reduce((s,b)=>s+b[3],0);c.avg=c.tot/c.sh;c.last=c.p[c.p.length-1];c.d=(c.last/c.avg-1)*100;c.who=[];c.b.forEach(b=>{let q=c.who.find(z=>z.n===b[0]);if(!q){q={n:b[0],r:b[1],v:0,s:0,b:[]};c.who.push(q)}q.v+=b[4];q.s+=b[3];q.b.push(b)});c.who.sort((x,y)=>y.v-x.v)});
 function ini(n){const p=n.split(' ').filter(w=>!/^(III|Jr[.]?|[A-Z][.]|Wm[.])$/.test(w));return (p[0][0]+p[p.length-1][0]).toUpperCase()}
 function av(n){return PH[n]?`<span class='av'><img src='${B+PH[n]}' alt='${n}' data-i='${ini(n)}' onerror='this.parentNode.textContent=this.dataset.i'></span>`:`<span class='av'>${ini(n)}</span>`}
 function count(el,to,f){if(RM){el.textContent=f(to);return}const t0=performance.now();(function st(t){const u=Math.min(1,Math.max(0,(t-t0)/700)),e=1-Math.pow(1-u,3);el.textContent=f(to*e);if(u<1)requestAnimationFrame(st)})(t0)}
 function chips(){const q=S.q.toLowerCase();const L=C.filter(c=>!q||(c.t+' '+c.n+' '+c.who.map(w=>w.n).join(' ')).toLowerCase().includes(q)).sort((a,b)=>S.sort==='n'?b.who.length-a.who.length:S.sort==='d'?b.d-a.d:b.tot-a.tot);
-$('chips').innerHTML=L.length?L.map(c=>`<button class='chip${c.t===S.t?' on':''}' data-t='${c.t}'><span class='fc'>${c.who.slice(0,4).map(w=>av(w.n)).join('')}</span><b>${c.t}</b><i>${usd(c.tot)} · ${c.who.length} insiders</i><em class='${c.d>=0?'up':'dn'}'>${pct(c.d)}</em></button>`).join(''):`<p class='none'>No match</p>`}
+$('chips').innerHTML=L.length?L.map(c=>`<button class='chip${c.t===S.t?' on':''}' data-t='${c.t}'><span class='fc'>${c.who.slice(0,4).map(w=>av(w.n)).join('')}</span><b>${c.t}</b><i>${c.who.length} insiders bought ${usd(c.tot)}</i><em class='${c.d>=0?'up':'dn'}'>Now ${rel(c.d)} their price</em></button>`).join(''):`<div class='none'>No company or person matches that search.</div>`}
 function results(){const q=S.q.toLowerCase(),r=[];if(q){C.forEach(c=>{if((c.t+' '+c.n).toLowerCase().includes(q))r.push([c.t,'',c.t,c.n]);c.who.forEach(w=>{if(w.n.toLowerCase().includes(q))r.push([c.t,w.n,w.n,c.t+' · '+w.r])})})}
 $('res').innerHTML=r.slice(0,7).map(x=>`<button data-t='${x[0]}' data-p='${x[1]}'>${x[1]?av(x[1]):`<span class='av'>${x[0][0]}</span>`}<span><b>${x[2]}</b><i>${x[3]}</i></span></button>`).join('');$('res').hidden=!r.length}
-function detail(anim){const c=C.find(x=>x.t===S.t),up=c.d>=0,col=up?'var(--g)':'var(--r)';
-const W=600,H=240,T=16,Bm=224,bp=c.b.map(b=>b[4]/b[3]),all=c.p.concat(bp),lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.06;
-const X=i=>i*W/(D.length-1),Y=v=>T+(1-(v-lo+pad)/(hi-lo+2*pad))*(Bm-T);
-const pts=c.p.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' '),mx=Math.max(...c.b.map(b=>b[4])),ya=Y(c.avg).toFixed(1);
-const dots=c.b.map((b,j)=>{const i=D.indexOf(b[2]);return `<circle class='dot${S.p?(S.p===b[0]?' sel':' off'):''}' cx='${X(i).toFixed(1)}' cy='${Y(bp[j]).toFixed(1)}' r='${(5+9*Math.sqrt(b[4]/mx)).toFixed(1)}' style='transition-delay:${(.45+i*.012).toFixed(2)}s'><title>${b[0]} · ${dl(b[2])} · ${num(b[3])} sh at ${px(bp[j])}</title></circle>`}).join('');
-const ds=c.b.map(b=>b[2]).sort(),d0=dl(ds[0]),d1=dl(ds[ds.length-1]);
-$('a').innerHTML=`<div class='tk'>${c.t} · ${c.ind}</div><h1>${c.n}</h1><div class='pxr' id='px'>${px(c.last)}</div><div class='dl ${up?'up':'dn'}' id='sub'>${pct(c.d)} vs insiders' avg ${px(c.avg)}</div><div class='chart' id='ch'><svg viewBox='0 0 ${W} ${H}' role='img' aria-label='${c.t} daily close with insider buys'><line class='avg' x1='0' x2='${W}' y1='${ya}' y2='${ya}'/><line class='cur' id='cur' x1='-9' x2='-9' y1='0' y2='${H}'/><polyline class='ln' pathLength='1' points='${pts}' style='stroke:${col}'/>${dots}<circle id='cd' cx='-9' cy='-9' r='5' style='fill:${col}'/></svg></div><div class='ax'><span>${dl(D[0])}</span><span>${dl(D[21])}</span><span>${dl(D[D.length-1])}</span></div><div class='lg'><span><b class='k1' style='background:${col}'></b>Daily close</span><span><b class='k2'></b>Insider buy, sized by dollars</span><span><b class='k3'></b>Avg paid ${px(c.avg)}</span></div>`;
-$('side').innerHTML=`<div class='card'><div class='lb'>Insiders bought</div><div class='big' id='tot'>${usd(c.tot)}</div><dl><div><dt>Insiders</dt><dd>${c.who.length}</dd></div><div><dt>Shares</dt><dd>${num(c.sh)}</dd></div><div><dt>Avg paid</dt><dd>${px(c.avg)}</dd></div><div><dt>Last close</dt><dd>${px(c.last)}</dd></div><div><dt>Price vs cost</dt><dd class='${up?'up':'dn'}'>${pct(c.d)}</dd></div><div><dt>Buy window</dt><dd>${d0}${d1!==d0?' – '+d1:''}</dd></div></dl><a class='btn' target='_blank' rel='noopener' href='https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${c.t}&type=4&dateb=&owner=include&count=40'>View Form 4 filings</a></div>`;
-const N=28,l2=Math.min(...bp,c.last)*.97,h2=Math.max(...bp,c.last)*1.03,bk=Array(N).fill(0);c.b.forEach((b,j)=>{bk[Math.min(N-1,Math.floor((bp[j]-l2)/(h2-l2)*N))]+=b[4]});
-const mb=Math.max(...bk),P=v=>(v-l2)/(h2-l2)*100,cl=v=>Math.max(18,Math.min(82,v)).toFixed(1);
-$('b').innerHTML=`<h2>Price insiders paid</h2><div class='pp'><div class='mk' style='left:${cl(P(c.last))}%'>Now ${px(c.last)}</div><div class='bars'>${bk.map((v,i)=>`<i class='${v?'f':''}' style='height:${v?Math.max(14,Math.sqrt(v/mb)*100).toFixed(0):5}%;transition-delay:${i*18}ms'></i>`).join('')}<u style='left:${P(c.last).toFixed(1)}%'></u><u class='a' style='left:${P(c.avg).toFixed(1)}%'></u></div><div class='mk bot' style='left:${cl(P(c.avg))}%'>Avg paid ${px(c.avg)}</div><div class='rg'><span>${px(l2)}</span><span>${px(h2)}</span></div></div>
-<h2>Insiders<small>${c.who.length}</small></h2><div class='ppl'>${c.who.map(w=>{const on=S.p===w.n,a=w.v/w.s,e0=dl(w.b[0][2]),e1=dl(w.b[w.b.length-1][2]);return `<button class='pc${on?' on':''}' data-p='${w.n}' aria-expanded='${on}'><span class='row'>${av(w.n)}<span class='who'><b>${w.n}</b><i>${w.r}</i></span><span class='amt'><b>${usd(w.v)}</b><i>${num(w.s)} sh</i></span></span><span class='meter'><s style='width:${Math.max(2,w.v/c.who[0].v*100).toFixed(1)}%'></s></span><span class='meta'>Avg ${px(a)} · ${e0}${e1!==e0?' – '+e1:''} · now ${pct((c.last/a-1)*100)}</span>${on?`<span class='tb'>${w.b.map(b=>`<span><i>${dl(b[2])}</i><i>${num(b[3])} sh</i><i>${px(b[4]/b[3])}</i><b>${usd(b[4])}</b></span>`).join('')}</span>`:''}</button>`}).join('')}</div>
-<h2>Fundamentals</h2><div class='tiles'><div class='tile'><b>${c.cap}</b><span>Market cap</span></div><div class='tile'><b>${pct(c.g)}</b><span>Revenue growth</span></div><div class='tile'><b>${c.nm.toFixed(1)}%</b><span>Net margin</span></div><div class='tile'><b>${c.roe.toFixed(1)}%</b><span>ROE</span></div><div class='tile'><b>${c.pe.toFixed(1)}</b><span>P/E</span></div></div>${c.note?`<p class='note'>${c.note}</p>`:''}`;
-const ch=$('ch'),sv=ch.firstChild,cur=$('cur'),cd=$('cd'),pe=$('px'),se=$('sub'),base=se.textContent;
-function mv(e){const r=sv.getBoundingClientRect(),i=Math.max(0,Math.min(D.length-1,Math.round((e.clientX-r.left)/r.width*(D.length-1)))),x=X(i);cur.setAttribute('x1',x);cur.setAttribute('x2',x);cd.setAttribute('cx',x);cd.setAttribute('cy',Y(c.p[i]));pe.textContent=px(c.p[i]);se.textContent=dl(D[i])+' close · '+pct((c.p[i]/c.avg-1)*100)+' vs avg paid'}
-function out(){cur.setAttribute('x1',-9);cur.setAttribute('x2',-9);cd.setAttribute('cx',-9);pe.textContent=px(c.last);se.textContent=base}
-ch.onpointermove=mv;ch.onpointerdown=mv;ch.onpointerleave=out;ch.onpointercancel=out;
-const g=$('det');if(anim){g.className='grid';void g.offsetWidth;g.className='grid in';count(pe,c.last,px);count($('tot'),c.tot,usd)}else{g.className='grid in na';setTimeout(()=>g.classList.remove('na'),80)}}
+function subt(i){const c=K.c,d=(c.p[i]/c.avg-1)*100,e=$('sub');e.textContent=`${dl(D[i])} closing price · ${rel(d)} the ${px(c.avg)} insiders paid on average`;e.className='dl '+(d>=0?'up':'dn')}
+function detail(){const c=C.find(x=>x.t===S.t),up=c.d>=0;K={c:c,pin:null};
+const bp=c.b.map(b=>b[4]/b[3]),ds=c.b.map(b=>b[2]).sort(),d0=dl(ds[0]),d1=dl(ds[ds.length-1]);
+$('a').innerHTML=`<div class='tk'>${c.t} · ${c.ind}</div><div class='cn'>${c.n}</div><div class='say'>${c.who.length} insiders bought ${usd(c.tot)} of shares ${d1!==d0?'between '+d0+' and '+d1:'on '+d0}.</div><h3 class='ph'>Stock price, last 2 months</h3><div class='pxr' id='px'>${px(c.last)}</div><div class='dl' id='sub'></div><div class='chart' id='ch'><div id='sv'></div><div class='tip' id='tip' hidden></div></div><div class='lg'><span><b class='k1'></b>Stock price at each day&#39;s close</span><span><b class='k2'></b>An insider purchase. Bigger dot = more dollars. A number = several purchases that day.</span><span><b class='k3'></b>Average price insiders paid: ${px(c.avg)}</span></div><div class='hint'>Move along the chart to read any day&#39;s price. Tap a green dot to see who bought.</div>`;
+$('side').innerHTML=`<div class='card'><div class='lb'>Insiders spent in total</div><div class='big' id='tot'>${usd(c.tot)}</div><dl><div><dt>Insiders who bought</dt><dd>${c.who.length}</dd></div><div><dt>Shares they bought</dt><dd>${num(c.sh)}</dd></div><div><dt>Average price they paid</dt><dd>${px(c.avg)}</dd></div><div><dt>Price now (${LAST} close)</dt><dd>${px(c.last)}</dd></div><div><dt>Price now vs what they paid</dt><dd class='${up?'up':'dn'}'>${rel(c.d)}</dd></div><div><dt>When they bought</dt><dd>${d0}${d1!==d0?' – '+d1:''}</dd></div></dl><a class='btn' target='_blank' rel='noopener' href='https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${c.t}&type=4&dateb=&owner=include&count=40'>See the official SEC reports</a><div class='hint'>Insiders must report every trade in their own company to the SEC, on a form called Form 4.</div></div>`;
+const N=28,l2=Math.min(...bp,c.last)*.97,h2=Math.max(...bp,c.last)*1.03,bk=Array(N).fill(0),bn=bk.map(()=>({}));c.b.forEach((b,j)=>{const k=Math.min(N-1,Math.floor((bp[j]-l2)/(h2-l2)*N));bk[k]+=b[4];bn[k][b[0]]=1});
+K.bk=bk;K.bn=bn;K.l2=l2;K.h2=h2;
+const mb=Math.max(...bk),P=v=>(v-l2)/(h2-l2)*100,cl=(v,a,z)=>Math.max(a,Math.min(z,v)).toFixed(1);
+$('b').innerHTML=`<h2>What insiders paid vs today&#39;s price</h2><div class='hint'>Share price runs left to right. A green bar shows money insiders spent at that price: taller = more dollars. The solid line is today&#39;s price.</div><div class='pp'><div class='mk' style='left:${cl(P(c.last),18,82)}%'>Today ${px(c.last)}</div><div class='bars' id='bars'>${bk.map((v,i)=>`<i class='${v?'f':''}' style='height:${v?Math.max(14,Math.sqrt(v/mb)*100).toFixed(0):5}%;transition-delay:${i*18}ms'></i>`).join('')}<u style='left:${P(c.last).toFixed(1)}%'></u><u class='a' style='left:${P(c.avg).toFixed(1)}%'></u></div><div class='mk bot' style='left:${cl(P(c.avg),27,73)}%'>Insiders&#39; average ${px(c.avg)}</div><div class='rg'><span>${px(l2)} a share</span><span>${px(h2)} a share</span></div><div id='bi'>${BI}</div></div>
+<h2>Who bought<small>${c.who.length} people</small></h2><div class='hint'>Tap a person to see each purchase and light up their dots on the chart.</div><div class='ppl' id='ppl'></div>
+<h2>Company basics</h2><div class='tiles'><div class='tile'><b>${c.cap}</b><span>Company value</span><i>all its shares at today&#39;s price (market cap)</i></div><div class='tile'><b>${pct(c.g)}</b><span>Sales growth</span><i>change in revenue</i></div><div class='tile'><b>${c.nm.toFixed(1)}%</b><span>Profit margin</span><i>share of sales kept as profit</i></div><div class='tile'><b>${c.roe.toFixed(1)}%</b><span>Return on equity</span><i>yearly profit as a share of the owners&#39; money in the business (ROE)</i></div><div class='tile'><b>${c.pe.toFixed(1)}x</b><span>Price vs yearly profit</span><i>share price divided by yearly profit per share (P/E). Lower = cheaper.</i></div></div>${c.note?`<div class='note'>${c.note}</div>`:''}`;
+subt(D.length-1);people();draw();
+const ch=$('ch'),br=$('bars');ch.onpointermove=hov;ch.onpointerdown=hov;ch.onpointerleave=lv;br.onpointermove=barAt;br.onpointerdown=barAt;
+const g=$('det');g.className='grid';void g.offsetWidth;g.className='grid in';count($('px'),c.last,px);count($('tot'),c.tot,usd)}
+function people(){const c=K.c;$('ppl').innerHTML=c.who.map(w=>{const on=S.p===w.n,a=w.v/w.s,e0=dl(w.b[0][2]),e1=dl(w.b[w.b.length-1][2]);return `<button class='pc${on?' on':''}' data-p='${w.n}' aria-expanded='${on}'><span class='row'>${av(w.n)}<span class='who'><b>${w.n}</b><i>${w.r}</i></span><span class='amt'><b>${usd(w.v)}</b><i>${num(w.s)} shares</i></span></span><span class='meter'><s style='width:${Math.max(2,w.v/c.who[0].v*100).toFixed(1)}%'></s></span><span class='meta'>Paid ${px(a)} a share on average · ${e0}${e1!==e0?' – '+e1:''} · stock is now ${rel((c.last/a-1)*100)} that</span>${on?`<span class='tb'><span class='hd'><i>Date</i><i>Shares</i><i>Price paid</i><i>Total</i></span>${w.b.map(b=>`<span><i>${dl(b[2])}</i><i>${num(b[3])}</i><i>${px(b[4]/b[3])}</i><b>${usd(b[4])}</b></span>`).join('')}</span>`:''}</button>`}).join('')}
+function draw(){const c=K.c,W=Math.max(280,$('ch').clientWidth),H=W<520?250:300,R=50,T=30,Bm=H-26,PW=W-R;
+const bp=c.b.map(b=>b[4]/b[3]),all=c.p.concat(bp),lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.08,y0=lo-pad,y1=hi+pad;
+const X=i=>6+i*(PW-12)/(D.length-1),Y=v=>T+(1-(v-y0)/(y1-y0))*(Bm-T);
+const G=[];c.b.forEach(b=>{const i=D.indexOf(b[2]);if(i<0)return;let g=G.find(z=>z.i===i);if(!g){g={i:i,v:0,s:0,b:[]};G.push(g)}g.v+=b[4];g.s+=b[3];g.b.push(b)});
+const mx=Math.max(...G.map(g=>g.v));G.forEach(g=>{g.x=X(g.i);g.y=Y(g.v/g.s);g.r=Math.max(g.b.length>1?9:5,5+8*Math.sqrt(g.v/mx))});
+const raw=(y1-y0)/4,pw=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/pw,st=(f<1.5?1:f<3?2:f<7?5:10)*pw,tk=[];for(let v=Math.ceil(y0/st)*st;v<=y1;v+=st)tk.push(v);
+const yl=v=>'$'+(st>=1?v.toFixed(0):v.toFixed(2));
+const grid=tk.map(v=>`<line class='gl' x1='0' x2='${PW}' y1='${Y(v).toFixed(1)}' y2='${Y(v).toFixed(1)}'/><text class='tx' x='${PW+8}' y='${(Y(v)+4).toFixed(1)}'>${yl(v)}</text>`).join('');
+const xt=[0,10,21,31,42].map((i,k)=>`<text class='tx' x='${X(i).toFixed(1)}' y='${H-6}' text-anchor='${k===0?'start':k===4?'end':'middle'}'>${dl(D[i])}</text>`).join('');
+const pts=c.p.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' '),ya=Y(c.avg),ay=ya-7<T+12?ya+15:ya-7;
+const dots=G.map((g,k)=>`<g class='dot' data-g='${k}' style='transition-delay:${(.45+g.i*.012).toFixed(2)}s'><circle cx='${g.x.toFixed(1)}' cy='${g.y.toFixed(1)}' r='${g.r.toFixed(1)}'/>${g.b.length>1?`<text x='${g.x.toFixed(1)}' y='${(g.y+3.5).toFixed(1)}' text-anchor='middle'>${g.b.length}</text>`:''}</g>`).join('');
+$('sv').innerHTML=`<svg width='${W}' height='${H}' viewBox='0 0 ${W} ${H}' role='img' aria-label='${c.t} stock price for the last 2 months with insider purchases marked'>${grid}${xt}<line class='avg' x1='0' x2='${PW}' y1='${ya.toFixed(1)}' y2='${ya.toFixed(1)}'/><line class='cur' id='cur' x1='-99' x2='-99' y1='${T-4}' y2='${Bm}'/><polyline class='ln' pathLength='1' points='${pts}'/><text class='al' x='4' y='${ay.toFixed(1)}'>Average price insiders paid</text>${dots}<circle class='cdot' id='cd' cx='-99' cy='-99' r='4.5'/></svg>`;
+K.G=G;K.X=X;K.Y=Y;K.W=W;K.PW=PW;
+if(K.pin!=null&&G[K.pin])dotTip(K.pin,true);else{K.pin=null;$('tip').hidden=true}mark()}
+function mark(){document.querySelectorAll('.dot').forEach(e=>{const k=+e.getAttribute('data-g'),g=K.G[k],h=S.p&&g.b.some(b=>b[0]===S.p);e.setAttribute('class','dot'+(S.p?(h?' sel':' off'):'')+(K.pin===k?' pin':''))})}
+function hideX(){const a=$('cur'),b=$('cd');if(!a)return;a.setAttribute('x1',-99);a.setAttribute('x2',-99);b.setAttribute('cx',-99);b.setAttribute('cy',-99);$('px').textContent=px(K.c.last);subt(D.length-1)}
+function clr(){hideX();const t=$('tip');if(t)t.hidden=true}
+function cross(i){const c=K.c,x=K.X(i),t=$('tip'),a=$('cur'),b=$('cd');a.setAttribute('x1',x);a.setAttribute('x2',x);b.setAttribute('cx',x);b.setAttribute('cy',K.Y(c.p[i]));
+t.className='tip xh';t.style.width='auto';t.innerHTML=`<b>${px(c.p[i])}</b> closing price on ${dl(D[i])}`;t.hidden=false;const w=t.offsetWidth;t.style.left=Math.max(0,Math.min(K.W-w,x-w/2))+'px';t.style.top='0px';$('px').textContent=px(c.p[i]);subt(i)}
+function dotTip(k,pin){const g=K.G[k],t=$('tip'),b=g.b[0];hideX();
+t.innerHTML=g.b.length===1?`<span class='row'>${av(b[0])}<span class='who'><b>${b[0]}</b><i>${b[1]}</i></span></span><span class='kv'><i>Date</i><b>${dl(b[2])}</b><i>Shares bought</i><b>${num(b[3])}</b><i>Price paid per share</i><b>${px(b[4]/b[3])}</b><i>Total spent</i><b>${usd(b[4])}</b></span>`:`<b class='th'>${dl(D[g.i])}: ${g.b.length} purchases, ${usd(g.v)} in total</b>`+g.b.map(z=>`<button class='tr' data-p='${z[0]}'>${av(z[0])}<span class='who'><b>${z[0]}</b><i>${z[1]}</i><i>${num(z[3])} shares at ${px(z[4]/z[3])} = ${usd(z[4])}</i></span></button>`).join('');
+t.className='tip'+(pin?' pin':'');const w=Math.min(270,K.W);t.style.width=w+'px';t.hidden=false;const h=t.offsetHeight,up=g.y-g.r-10-h;t.style.left=Math.max(0,Math.min(K.W-w,g.x-w/2))+'px';t.style.top=(up>-70?up:g.y+g.r+10)+'px'}
+function hit(e){const r=$('sv').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,sl=e.pointerType==='mouse'?4:10;let k=-1,bd=1e9;K.G.forEach((g,j)=>{const d=Math.hypot(g.x-x,g.y-y);if(d<=g.r+sl&&d<bd){bd=d;k=j}});return {k:k,i:Math.max(0,Math.min(D.length-1,Math.round((x-6)/(K.PW-12)*(D.length-1))))}}
+function hov(e){if(!K||K.pin!=null||e.target.closest('#tip'))return;const h=hit(e);if(h.k>=0)dotTip(h.k,false);else cross(h.i)}
+function lv(e){if(e.pointerType==='mouse'&&K&&K.pin==null)clr()}
+function barAt(e){const el=$('bars'),r=el.getBoundingClientRect(),N=K.bk.length,k=Math.max(0,Math.min(N-1,Math.floor((e.clientX-r.left)/r.width*N)));let m=-1;for(let d=0;d<=2&&m<0;d++){if(K.bk[k-d]>0)m=k-d;else if(K.bk[k+d]>0)m=k+d}
+el.querySelectorAll('i').forEach((x,i)=>x.classList.toggle('h',i===m));const st=(K.h2-K.l2)/N,n=m<0?0:Object.keys(K.bn[m]).length;
+$('bi').textContent=m<0?BI:`${px(K.l2+m*st)} to ${px(K.l2+(m+1)*st)} a share: ${usd(K.bk[m])} bought by ${n} insider${n>1?'s':''}`}
 document.addEventListener('click',e=>{const t=e.target;let b;
-if(b=t.closest('#res button')){S.t=b.dataset.t;S.p=b.dataset.p||null;S.q='';$('q').value='';results();chips();detail(true);if(S.p)setTimeout(()=>{const el=document.querySelector('.pc.on');if(el)el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},80)}
-else if(b=t.closest('.chip')){S.t=b.dataset.t;S.p=null;chips();detail(true);const el=document.querySelector('.chip.on');if(el)el.scrollIntoView({inline:'center',block:'nearest',behavior:RM?'auto':'smooth'})}
-else if(b=t.closest('.pc')){S.p=S.p===b.dataset.p?null:b.dataset.p;detail(false)}
+if(K&&!t.closest('#ch')){K.pin=null;clr();mark()}
+if(b=t.closest('#res button')){S.t=b.dataset.t;S.p=b.dataset.p||null;S.q='';$('q').value='';results();chips();detail();if(S.p)setTimeout(()=>{const el=document.querySelector('.pc.on');if(el)el.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})},80)}
+else if(b=t.closest('.chip')){S.t=b.dataset.t;S.p=null;chips();detail();const el=document.querySelector('.chip.on');if(el)el.scrollIntoView({inline:'center',block:'nearest',behavior:RM?'auto':'smooth'})}
+else if(b=t.closest('.tr')){S.p=b.dataset.p;people();mark()}
+else if(t.closest('#tip')){}
+else if(t.closest('#ch')){const h=hit(e);if(h.k>=0){K.pin=h.k;dotTip(h.k,true);const g=K.G[h.k];if(g.b.every(z=>z[0]===g.b[0][0])){S.p=g.b[0][0];people()}mark()}else{K.pin=null;mark();cross(h.i)}}
+else if(b=t.closest('.pc')){S.p=S.p===b.dataset.p?null:b.dataset.p;people();mark()}
 else if(b=t.closest('#seg button')){S.sort=b.dataset.s;[...$('seg').children].forEach(x=>x.classList.toggle('on',x===b));chips()}
 else if(t.closest('.logo')){e.preventDefault();window.scrollTo(0,0)}});
 $('q').addEventListener('input',e=>{S.q=e.target.value.trim();chips();results()});
-chips();detail(true);
+window.addEventListener('resize',()=>{const el=$('ch');if(K&&el&&Math.max(280,el.clientWidth)!==K.W)draw()});
+chips();detail();
 count($('s1'),C.length,v=>Math.round(v));count($('s2'),C.reduce((s,c)=>s+c.who.length,0),v=>Math.round(v));count($('s3'),C.reduce((s,c)=>s+c.tot,0),v=>'$'+(v/1e6).toFixed(1)+'M');
 </script></body></html>
