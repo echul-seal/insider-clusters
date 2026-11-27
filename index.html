@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang='en'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Insider Clusters: when the people who run the company all buy at once</title>
+<meta name='description' content='Nine US stocks where three or more executives and directors bought their own shares within 30 days, filtered for earnings and growth.'>
+<meta property='og:title' content='Insider Clusters'>
+<meta property='og:description' content='Nine US stocks where the insiders all bought at once.'>
+<meta property='og:image' content='https://renders.heyseal.ai/deliverables/3af6dff4-961b-47d5-840c-77eaf506f998/454c6879-2f92-45ed-a22a-2434c6c98346.png'>
+<style>
+:root{--bg:#060a13;--panel:#0b1220;--line:#1a2538;--tx:#e9eef7;--mu:#8b9ab2;--em:#3ee6a4;--te:#39c6d6;--co:#ff7d88;--serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img,.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero img{object-fit:cover;opacity:.9;animation:drift 26s ease-in-out infinite alternate}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,10,19,.25) 0%,rgba(6,10,19,.2) 35%,rgba(6,10,19,.92) 78%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:44px;padding-top:120px}
+@keyframes drift{from{transform:scale(1.04)}to{transform:scale(1.14) translateY(-2%)}}
+.kick{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--em);font-weight:600}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(38px,10.5vw,68px);line-height:1.02;margin:14px 0 16px;letter-spacing:-.02em}
+h1 em{font-style:italic;color:var(--em)}
+.lede{color:#c3cede;font-size:17px;max-width:34em;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
+.stat{border-top:1px solid rgba(255,255,255,.18);padding-top:10px}
+.stat b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(26px,7.4vw,40px);line-height:1.1}
+.stat span{font-size:12px;color:var(--mu)}
+.asof{margin-top:22px;font-size:12px;color:var(--mu)}
+section{padding:64px 0}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,7.4vw,42px);line-height:1.08;margin:10px 0 14px;letter-spacing:-.015em}
+p{color:#b9c5d6;margin:0 0 14px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.fig{position:relative;border-radius:20px;overflow:hidden;margin:26px 0 0;aspect-ratio:3/2;background:#0a101c}
+.fig img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.fig.in img{transform:scale(1)}
+.fig:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(6,10,19,.85))}
+.fig .cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;font-family:var(--serif);font-size:clamp(19px,5.2vw,26px);line-height:1.15}
+.fig .cap small{display:block;font-family:var(--sans);font-size:12px;color:var(--em);letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.step b{font-family:var(--serif);font-size:30px;font-weight:500;display:block;color:var(--em);line-height:1}
+.step span{font-size:12px;color:var(--mu);display:block;margin-top:6px}
+.ov{margin-top:22px}
+.row{display:grid;grid-template-columns:54px 1fr 62px 58px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;font-size:14px}
+.row .tk{font-weight:700;letter-spacing:.04em}
+.track{display:block;height:8px;border-radius:9px;background:#111a2b;overflow:hidden}
+.fill{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--te),var(--em));transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.in .fill{width:var(--w)}
+.row .amt{text-align:right;font-variant-numeric:tabular-nums}
+.row .dl{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pos{color:var(--em)}.neg{color:var(--co)}
+.note{font-size:12px;color:var(--mu);margin-top:10px}
+.card{background:linear-gradient(180deg,#0d1525,#090f1b);border:1px solid var(--line);border-radius:24px;padding:20px 18px 18px;margin:0 0 22px;position:relative;overflow:hidden}
+.card:before{content:'';position:absolute;top:-80px;right:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(62,230,164,.16),transparent 65%)}
+.top{display:flex;align-items:baseline;gap:12px;position:relative}
+.rank{font-family:var(--serif);font-size:15px;color:var(--mu)}
+.tick{font-family:var(--serif);font-size:40px;line-height:1;letter-spacing:-.01em}
+.co{font-size:14px;color:#c9d3e2;margin-top:6px}
+.ind{font-size:12px;color:var(--mu)}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.big div{border-top:1px solid var(--line);padding-top:9px}
+.big b{font-family:var(--serif);font-weight:500;font-size:25px;display:block;line-height:1.15}
+.big span{font-size:12px;color:var(--mu)}
+.say{font-family:var(--serif);font-size:17px;line-height:1.38;color:#dbe4f1;margin:14px 0 4px}
+svg{display:block;width:100%;height:auto;margin-top:8px;overflow:hidden}
+.pl{fill:none;stroke:var(--te);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.2s cubic-bezier(.3,.6,.2,1)}
+.ar{opacity:0;transition:opacity 1.2s ease 1.2s}
+.in .pl{stroke-dashoffset:0}.in .ar{opacity:1}
+.bb{fill:rgba(62,230,164,.3);stroke:var(--em);stroke-width:1.2;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.in .bb{transform:scale(1)}
+.av{stroke:rgba(62,230,164,.55);stroke-width:1;stroke-dasharray:3 4;opacity:0;transition:opacity .8s ease 2s}
+.in .av{opacity:1}
+.ax{fill:var(--mu);font-size:9.5px;font-family:var(--sans)}
+.lb{fill:var(--em);font-size:9.5px;font-family:var(--sans);opacity:0;transition:opacity .8s ease 2.1s}
+.in .lb{opacity:1}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--mu);margin-top:6px}
+.lg i{display:inline-block;vertical-align:middle;margin-right:5px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 4px}
+.chip{background:#0a111e;border:1px solid var(--line);border-radius:12px;padding:9px 4px;text-align:center}
+.chip b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+.chip span{font-size:9.5px;color:var(--mu);letter-spacing:.03em;text-transform:uppercase}
+.who{margin-top:14px}
+.per{padding:10px 0;border-top:1px solid var(--line)}
+.per .l{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.per .nm{font-size:14px;font-weight:600}
+.per .v{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.per .ro{font-size:12px;color:var(--mu);margin:1px 0 7px}
+.per .track{height:5px}
+footer{padding:20px 0 70px;font-size:12px;color:var(--mu)}
+footer p{color:var(--mu);font-size:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+<link rel="alternate" type="text/markdown" href="/p/YiKsCYeZWcgzWUutswGQwG/_page.md"><meta property="og:url" content="https://stacktr.ee/p/YiKsCYeZWcgzWUutswGQwG/" />
+<meta property="og:type" content="website" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1920" />
+<meta property="og:image:height" content="1080" />
+<meta property="og:site_name" content="Stacktree" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Insider Clusters" />
+<meta name="twitter:description" content="Nine US stocks where the insiders all bought at once." />
+<meta name="twitter:image" content="https://stacktr.ee/og/YiKsCYeZWcgzWUutswGQwG.png" />
+<link rel="alternate" type="application/json+oembed" href="https://stacktr.ee/oembed?url=https%3A%2F%2Fstacktr.ee%2Fp%2FYiKsCYeZWcgzWUutswGQwG%2F" title="Insider Clusters" /></head>
+<body>
+<header class='hero'>
+<img src='https://renders.heyseal.ai/deliverables/3af6dff4-961b-47d5-840c-77eaf506f998/ab0366c8-8288-4331-a976-71e35154cec8.png' alt=''>
+<canvas id='cv' aria-hidden='true'></canvas>
+<div class='wrap'>
+<div class='kick'>Insider clusters &middot; November 2026</div>
+<h1>When the people who run the company <em>all buy at once.</em></h1>
+<p class='lede'>Nine US stocks where three or more executives and directors bought their own shares on the open market within 30 days, kept only if the business is profitable and growing.</p>
+<div class='stats'>
+<div class='stat'><b id='s1'>0</b><span>clusters</span></div>
+<div class='stat'><b id='s2'>0</b><span>insiders buying</span></div>
+<div class='stat'><b id='s3'>$0</b><span>of their own money</span></div>
+</div>
+<div class='asof'>Filings and prices through the Nov 25, 2026 close. Fundamentals pulled Nov 27, 2026.</div>
+</div>
+</header>
+
+<section>
+<div class='wrap'>
+<div class='kick rv'>Why it matters</div>
+<h2 class='rv'>One insider buying is a hunch. Several buying together is a signal.</h2>
+<p class='rv'>Insiders sell for a hundred reasons: taxes, a house, diversification. They buy on the open market, with cash, for one. When the CEO, the CFO and the board all do it in the same few weeks, they are agreeing with each other in the most expensive way available.</p>
+<p class='rv'>A cluster alone is not enough. Plenty of them show up in shrinking or loss-making companies, where buying is closer to a show of support. So every name here also had to be earning money and growing revenue.</p>
+<div class='fig rv'><img loading='lazy' src='https://renders.heyseal.ai/deliverables/3af6dff4-961b-47d5-840c-77eaf506f998/6ecb3c46-85e6-4db1-9a41-c6be6c4234ba.png' alt=''><div class='cap'><small>The filter</small>Most of the field stays dark. A few light up.</div></div>
+<div class='steps rv'>
+<div class='step'><b>100</b><span>recent cluster filings scanned</span></div>
+<div class='step'><b>49</b><span>checked on fundamentals</span></div>
+<div class='step'><b>9</b><span>kept</span></div>
+</div>
+<p class='note rv'>Kept: three or more different insiders making open-market purchases within 30 days, positive net margin, positive return on equity, revenue growing. Dropped: closed-end funds, loss-makers, shrinking revenue, thin margins, and names where the filings showed fewer than three buyers. Option exercises, grants and gifts are not counted.</p>
+</div>
+</section>
+
+<section style='padding-top:0'>
+<div class='wrap'>
+<div class='kick rv'>At a glance</div>
+<h2 class='rv'>Nine clusters, by dollars bought</h2>
+<div class='ov rv' id='ov'></div>
+<p class='note rv'>Bars are on a log scale, since one cluster is about 20 times the size of the next. The last column is the Nov 25 close against the insiders&#39; average purchase price.</p>
+<div class='fig rv'><img loading='lazy' src='https://renders.heyseal.ai/deliverables/3af6dff4-961b-47d5-840c-77eaf506f998/454c6879-2f92-45ed-a22a-2434c6c98346.png' alt=''><div class='cap'><small>The standout</small>Coherent: $51.1M in twelve trading days, $49.9M of it from one director.</div></div>
+</div>
+</section>
+
+<section style='padding-top:0'>
+<div class='wrap' id='cards'></div>
+</section>
+
+<footer>
+<div class='wrap'>
+<p>Sources: insider trades (SEC Form 4, open-market purchases only), daily closing prices and fundamentals snapshots from Financial Datasets. Candidate list from OpenInsider&#39;s cluster-buy screen. Purchase totals cover buys reported from Oct 26 to Nov 25, 2026. Revenue growth, margins, return on equity and P/E are shown as the data provider reports them and were not independently recomputed.</p>
+<p>This is a data piece, not investment advice. Insiders can be wrong, and most of these are below the insiders&#39; own cost.</p>
+<p>Made by Seal.</p>
+</div>
+</footer>
+
+<script>
+const D=['09-28','09-29','09-30','10-01','10-02','10-05','10-06','10-07','10-08','10-09','10-12','10-13','10-14','10-15','10-16','10-19','10-20','10-21','10-22','10-23','10-26','10-27','10-28','10-29','10-30','11-02','11-03','11-04','11-05','11-06','11-09','11-10','11-11','11-12','11-13','11-16','11-17','11-18','11-19','11-20','11-23','11-24','11-25'];
+const DR='Director';
+const C=[
+{t:'COHR',n:'Coherent Corp.',ind:'Optical instruments and lenses',cap:'$38.9B',g:30.8,nm:12.2,roe:8.5,pe:41.4,
+say:'One director, Stephen Pagliuca, put $49.9M into the stock across three sessions, less than two weeks after the CEO bought $1M of his own. The shares closed Nov 25 down 42% from their Oct 6 close.',
+p:[282.45,292.21,287.81,319.19,337.04,333.64,338.36,334.56,302.35,312.62,288.02,289.98,263.32,250.6,232.9,232.02,231.8,237.53,207.82,209.29,221.5,235.79,239.59,237.22,210.32,199.95,207.49,195.09,169.76,192.81,225.19,214.66,234.51,232.08,218.15,203.43,210.86,212.84,214.94,187.22,215.81,196.24,196.19],
+b:[['Stephen G. Pagliuca',DR,'11-20',82000,15218683.65],['Stephen G. Pagliuca',DR,'11-23',67870,14714475.18],['Stephen G. Pagliuca',DR,'11-24',102040,19938415.04],['James R. Anderson','CEO and director','11-09',5000,997400],['Enrico Digirolomo',DR,'11-10',1000,222885]]},
+{t:'TTMI',n:'TTM Technologies',ind:'Printed circuit boards',cap:'$6.1B',g:37.6,nm:7.0,roe:13.1,pe:23.3,
+say:'The CEO and two directors kept buying as the stock fell: near $89 on Oct 28, near $63 on Nov 5, near $58 on Nov 20. They are the furthest underwater of any group here.',
+p:[124.19,122.8,122.84,126.5,131.87,133.14,132.71,128.2,117.5,121.01,110.33,116.1,103.31,101.36,93.88,99.1,95.51,102.15,73.89,80.11,85.5,86.78,90.79,87.63,82.94,76.58,81.63,73.38,62.22,66.51,75.33,72.23,78.7,76.28,74.08,68.25,66.74,69.41,68,58.85,68.57,59.42,58.17],
+b:[['Wajid Ali',DR,'10-28',10000,902460.5],['Wajid Ali',DR,'11-05',10000,631541],['Edwin Roks','President and CEO','10-28',5000,440350],['Philip G. Franklin',DR,'11-05',5000,309600],['Philip G. Franklin',DR,'11-20',5000,291988.5]]},
+{t:'MTDR',n:'Matador Resources',ind:'Crude petroleum and natural gas',cap:'$5.9B',g:1.3,nm:18.6,roe:11.9,pe:8.3,
+say:'The widest cluster here: nine insiders. Chairman and CEO Joseph Foran bought on five separate days in November. One caveat: revenue growth is only 1.3%, so this one is here for margins and breadth.',
+p:[51.45,50.69,51.58,52.96,53.5,53.01,52.91,52.85,54.48,54.28,55.11,55.88,55.19,53.77,57.52,57.38,57.44,57.75,56.79,59.96,60.09,59.27,59.84,59.83,60.88,55.76,54.31,50.37,49.87,50.41,49.97,50.34,52.08,52.81,53.47,51.54,50.5,49.37,49.37,48.63,47.46,47.79,47.94],
+b:[['Joseph Wm. Foran','Chairman and CEO','11-05',5000,256800],['Joseph Wm. Foran','Chairman and CEO','11-10',2500,123225],['Joseph Wm. Foran','Chairman and CEO','11-17',2500,127450],['Joseph Wm. Foran','Chairman and CEO','11-18',2500,123050],['Joseph Wm. Foran','Chairman and CEO','11-23',3000,143490],['Christopher P. Calvert','EVP and CFO','11-05',2000,105140],['Shelley F. Appel',DR,'11-06',275,13818.75],['Shelley F. Appel',DR,'11-09',1075,53702.5],['Glenn W. Stetson','EVP and COO','11-06',1000,50800],['Bryan A. Erman','President','11-05',915,46472.85],['William T. Elsener','EVP, Reservoir Engineering','11-05',900,46332],['Paul W. Harvey',DR,'11-05',500,26360],['Benjamin T. Colodney','SVP and Chief Accounting Officer','11-05',500,25760],['Monika U. Ehrman',DR,'11-09',339,16983.9]]},
+{t:'FPS',n:'Forgent Power Solutions',ind:'Electrical industrial apparatus',cap:'$5.7B',g:88.5,nm:5.8,roe:11.5,pe:69.9,
+say:'Five insiders, including the CEO, CFO and chief legal officer, bought within two days after the stock had roughly halved from early October. Revenue is growing 88.5%.',
+p:[36.59,37.2,37.44,37.33,40.35,38.97,41.35,40.65,39.8,40.03,37.09,36.17,32.7,32.37,31.68,31.52,30.23,31.76,24.92,24.22,25.12,26.99,29.27,28.35,25.81,24.56,27.14,22.44,18.21,19.48,22.6,21.48,24.57,22.15,22.12,20.57,21.2,21.7,20.96,18,20.3,18.63,18.82],
+b:[['Gary J. Niederpruem','CEO and director','11-16',16000,334260.97],['Amy E. Ard','Chief Financial Officer','11-16',14617,299996.38],['Tyson Hottinger','Chief Legal Officer','11-16',11800,244956.2],['Neel Bhatia',DR,'11-16',9366,199121.16],['Inez Lund','Chief Accounting Officer','11-17',3000,64980]]},
+{t:'CRMD',n:'CorMedix Inc.',ind:'Pharmaceutical preparations',cap:'$453M',g:92.5,nm:15.5,roe:13.8,pe:7.0,
+say:'The CEO bought 80,000 shares on Nov 13, two weeks after a one-day drop from $7.64 to $5.70. Three more insiders followed within a week. The best result so far of any cluster here.',
+p:[7.89,7.93,7.7,7.42,7.19,7.26,7.28,7.28,7.32,7.38,7.46,7.39,7.39,7.46,7.26,7.38,7.57,7.79,8.1,7.85,7.94,8,8.2,7.64,5.7,5.39,5.56,5.66,5.23,5.32,5.47,5.37,5.3,4.84,4.66,4.82,4.67,4.5,5.08,5.27,5.49,5.7,5.69],
+b:[['Joseph Todisco','CEO and director','11-13',80000,391200],['Myron Kaplan',DR,'11-16',25000,122000],['Steven W. Lefkowitz',DR,'11-18',11500,52095],['Susan Blum','Chief Financial Officer','11-19',5000,22900]]},
+{t:'OBK',n:'Origin Bancorp',ind:'State commercial banks',cap:'$1.6B',g:17.2,nm:30.1,roe:10.2,pe:12.5,
+say:'Two directors bought on the same day, Nov 18, twelve days after the chief risk officer. A quiet one: the stock has barely moved in two months.',
+p:[53.01,52.75,52.25,52.62,53.62,53.12,52.82,52.32,52.47,51.56,51.87,51.94,51.09,51.8,51.6,51.08,51.83,51.55,53.03,52.45,52.12,51.77,51.22,52.17,52.66,54.13,53.62,56.64,54.03,53.24,53.78,54.24,53.99,54,54.06,53.79,52.45,52.47,51.81,51.65,52.66,52.81,51.5],
+b:[['Cecil W. Jones',DR,'11-18',3800,199690],['Jim Crotwell','Chief Risk Officer','11-06',2000,107160],['Michael Aubrey Jones',DR,'11-18',1500,78660]]},
+{t:'BBT',n:'Beacon Financial Corp.',ind:'Savings institutions',cap:'$2.6B',g:75.5,nm:30.5,roe:10.2,pe:10.0,
+say:'Eight insiders. Seven directors bought inside five days starting Oct 26, right after the stock jumped, and the COO added on Nov 23. Small tickets, wide participation.',
+p:[27.81,27.74,27.99,28.1,28.34,28.13,27.93,27.31,27.48,27.19,27.3,27.27,27.09,27.49,27.5,27.36,27.9,28,29.95,30.07,30.86,30.71,30.38,30.66,30.62,31.57,30.85,31.34,30.6,30.6,30.67,31.01,30.94,30.68,30.76,30.81,30.52,30.2,30.1,29.36,29.97,30.27,30.63],
+b:[['Thomas J. Hollister',DR,'10-26',3450,104983.5],['Mary Anne Callahan',DR,'10-28',3200,96672],['Sumant S. Pustake','Chief Operating Officer','11-23',1679,50034.2],['Karyn Polito',DR,'10-26',1000,30680],['Eric S. Rosengren',DR,'10-28',700,21168],['Nina A. Charnley',DR,'10-30',350,10699.5],['Margaret Boles Fitzgerald',DR,'10-27',329,10123.33],['William H. Hughes III',DR,'10-29',200,6146]]},
+{t:'KMT',n:'Kennametal Inc.',ind:'Machine tools',cap:'$1.7B',g:32.5,nm:22.5,roe:32.4,pe:3.0,
+say:'The CEO bought twice in November, joined by the CFO and a director, after the stock fell from $30.53 to $23.22 in two sessions. On the reported numbers it is the cheapest name here.',
+p:[31.8,31.01,30.74,31.67,32.6,32.86,33.41,32.27,31.71,31.92,31.64,31.32,30.9,30.99,30.79,30.62,31.21,31.11,29.59,29.46,29.76,29.87,29.76,30.18,29.1,30.72,30.53,26.28,23.22,23,24.18,24.03,24.59,24.26,23.99,23.26,23.04,22.55,22.25,21.29,23.17,22.68,22.57],
+b:[['Sanjay Chowbey','President and CEO','11-05',7000,165368],['Sanjay Chowbey','President and CEO','11-20',3000,64440],['Patrick S. Watson','Vice President and CFO','11-06',2000,47000],['Joseph Alvarado',DR,'11-23',2000,45700]]},
+{t:'NGS',n:'Natural Gas Services Group',ind:'Oil and gas field services',cap:'$364M',g:24.2,nm:9.8,roe:6.8,pe:18.1,
+say:'The CEO and two directors, all inside two trading days, Nov 13 and Nov 16. The smallest company and the smallest cluster on the list.',
+p:[32.75,31.98,32.38,32.75,33.17,33.58,34.06,33.24,33.18,33.1,32.9,33.34,31.26,30.96,31.1,31.04,30.88,31.6,30.04,30.97,31.28,32.45,32.83,32.88,32.4,31.09,31.63,28.95,26.68,27.62,29.07,28.74,28.57,29.11,29.7,28.24,28.1,28.69,28.82,27.33,28.07,27.85,28.2],
+b:[['Justin Jacobs','Chief Executive Officer','11-16',3000,85806],['John Earl Jackson',DR,'11-13',2000,57790],['Donald J. Tringali',DR,'11-13',1700,49365.79]]}
+];
+const MO={'09':'Sep','10':'Oct','11':'Nov'};
+const dl=s=>MO[s.slice(0,2)]+' '+(+s.slice(3));
+const usd=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':'$'+Math.round(v/1e3)+'K';
+const px=v=>'$'+v.toFixed(2);
+const pct=v=>(v>=0?'+':'')+v.toFixed(1)+'%';
+C.forEach(c=>{c.tot=c.b.reduce((s,b)=>s+b[4],0);c.sh=c.b.reduce((s,b)=>s+b[3],0);c.avg=c.tot/c.sh;c.last=c.p[c.p.length-1];c.d=(c.last/c.avg-1)*100;c.who=[];c.b.forEach(b=>{let q=c.who.find(z=>z.n===b[0]);if(!q){q={n:b[0],r:b[1],v:0,d:[]};c.who.push(q)}q.v+=b[4];if(q.d.indexOf(b[2])<0)q.d.push(b[2])});c.who.sort((a,b)=>b.v-a.v);c.who.forEach(q=>q.d.sort())});
+C.sort((a,b)=>b.tot-a.tot);
+const mx=Math.log10(C[0].tot);
+document.getElementById('ov').innerHTML=C.map(c=>{const w=Math.max(6,(Math.log10(c.tot)-5)/(mx-5)*100);return `<a class='row' href='#${c.t}'><span class='tk'>${c.t}</span><span class='track'><span class='fill' style='--w:${w.toFixed(1)}%'></span></span><span class='amt'>${usd(c.tot)}</span><span class='dl ${c.d>=0?'pos':'neg'}'>${pct(c.d)}</span></a>`}).join('');
+function chart(c,k){
+const W=340,H=192,L=6,R=334,T=22,B=156;
+const bp=c.b.map(b=>b[4]/b[3]);
+const lo=Math.min.apply(null,c.p.concat(bp)),hi=Math.max.apply(null,c.p.concat(bp)),pad=(hi-lo)*.08;
+const X=i=>L+i*(R-L)/(D.length-1),Y=v=>T+(1-(v-(lo-pad))/((hi+pad)-(lo-pad)))*(B-T);
+const pts=c.p.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1));
+const mv=Math.max.apply(null,c.b.map(b=>b[4]));
+const bubs=c.b.map((b,j)=>{const i=D.indexOf(b[2]);const r=4+13*Math.sqrt(b[4]/mv);return `<circle class='bb' cx='${X(i).toFixed(1)}' cy='${Y(bp[j]).toFixed(1)}' r='${r.toFixed(1)}' style='transition-delay:${(1.1+i*.035).toFixed(2)}s'/>`}).join('');
+const ya=Y(c.avg),lx=X(D.length-1),ly=Y(c.last);
+return `<svg viewBox='0 0 ${W} ${H}' role='img' aria-label='${c.t} daily close with insider purchases marked'>
+<defs><linearGradient id='g${k}' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#39c6d6' stop-opacity='.22'/><stop offset='1' stop-color='#39c6d6' stop-opacity='0'/></linearGradient></defs>
+<polygon class='ar' fill='url(#g${k})' points='${L},${B} ${pts.join(' ')} ${R},${B}'/>
+<line class='av' x1='${L}' x2='${R}' y1='${ya.toFixed(1)}' y2='${ya.toFixed(1)}'/>
+<text class='lb' x='${L}' y='${(ya-5).toFixed(1)}'>avg buy ${px(c.avg)}</text>
+<polyline class='pl' pathLength='1' points='${pts.join(' ')}'/>
+${bubs}
+<circle class='lb' cx='${lx.toFixed(1)}' cy='${ly.toFixed(1)}' r='3' style='fill:#e9eef7'/>
+<text class='ax' x='${L}' y='180'>${dl(D[0])}</text><text class='ax' x='${X(20).toFixed(1)}' y='180' text-anchor='middle'>${dl(D[20])}</text><text class='ax' x='${R}' y='180' text-anchor='end'>${dl(D[D.length-1])}</text>
+</svg>`}
+document.getElementById('cards').innerHTML=`<div class='kick rv'>The nine</div><h2 class='rv' style='margin-bottom:26px'>Who bought, how much, and where the stock is now</h2>`+C.map((c,k)=>{
+const m=c.who[0].v;
+return `<article class='card rv' id='${c.t}'>
+<div class='top'><span class='rank'>${String(k+1).padStart(2,'0')}</span><span class='tick'>${c.t}</span></div>
+<div class='co'>${c.n}</div><div class='ind'>${c.ind} &middot; ${c.cap} market cap</div>
+<div class='big'><div><b>${usd(c.tot)}</b><span>bought by ${c.who.length} insiders</span></div><div><b class='${c.d>=0?'pos':'neg'}'>${pct(c.d)}</b><span>Nov 25 close ${px(c.last)} vs avg buy ${px(c.avg)}</span></div></div>
+<p class='say'>${c.say}</p>
+${chart(c,k)}
+<div class='lg'><span><i style='width:14px;height:2px;background:#39c6d6'></i>daily close</span><span><i style='width:9px;height:9px;border-radius:50%;border:1.2px solid #3ee6a4;background:rgba(62,230,164,.3)'></i>insider buy, sized by dollars</span></div>
+<div class='chips'><div class='chip'><b>${pct(c.g)}</b><span>Rev growth</span></div><div class='chip'><b>${c.nm.toFixed(1)}%</b><span>Net margin</span></div><div class='chip'><b>${c.roe.toFixed(1)}%</b><span>ROE</span></div><div class='chip'><b>${c.pe.toFixed(1)}</b><span>P/E</span></div></div>
+<div class='who'>${c.who.map(q=>`<div class='per'><div class='l'><span class='nm'>${q.n}</span><span class='v'>${usd(q.v)}</span></div><div class='ro'>${q.r} &middot; ${q.d.map(dl).join(', ')}</div><div class='track'><span class='fill' style='--w:${Math.max(2,q.v/m*100).toFixed(1)}%'></span></div></div>`).join('')}</div>
+</article>`}).join('');
+const RM=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nI=C.reduce((s,c)=>s+c.who.length,0),nT=C.reduce((s,c)=>s+c.tot,0);
+function count(el,to,f){if(RM){el.textContent=f(to);return}const t0=performance.now();(function st(t){const u=Math.min(1,Math.max(0,(t-t0)/1400)),e=1-Math.pow(1-u,3);el.textContent=f(to*e);if(u<1)requestAnimationFrame(st)})(t0)}
+count(document.getElementById('s1'),C.length,v=>Math.round(v));
+count(document.getElementById('s2'),nI,v=>Math.round(v));
+count(document.getElementById('s3'),nT,v=>'$'+(v/1e6).toFixed(1)+'M');
+const els=document.querySelectorAll('.rv');
+if(RM||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});els.forEach(e=>io.observe(e))}
+(function(){const cv=document.getElementById('cv'),x=cv.getContext('2d');let w,h,dp=Math.min(2,window.devicePixelRatio||1);
+function rs(){w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dp;cv.height=h*dp;x.setTransform(dp,0,0,dp,0,0)}rs();window.addEventListener('resize',rs);
+const P=[];for(let i=0;i<34;i++)P.push({a:Math.random()*6.283,r:.25+Math.random()*.75,s:(.00006+Math.random()*.00012)*(i%2?1:-1),z:1+Math.random()*2.2,ph:Math.random()*6.283});
+function fr(t){x.clearRect(0,0,w,h);const cx=w*.5,cy=h*.36,R=Math.max(w,h)*.55,pull=.5+.5*Math.cos(t*.00035);
+const pos=P.map(p=>{const rr=R*p.r*(.18+.82*(.5+.5*Math.cos(t*.00035+p.ph*.25)));const a=p.a+t*p.s;return [cx+Math.cos(a)*rr,cy+Math.sin(a)*rr*.8,p.z]});
+x.lineWidth=.6;for(let i=0;i<pos.length;i++)for(let j=i+1;j<pos.length;j++){const dx=pos[i][0]-pos[j][0],dy=pos[i][1]-pos[j][1],d=Math.sqrt(dx*dx+dy*dy);if(d<90){x.strokeStyle='rgba(62,230,164,'+(.22*(1-d/90)).toFixed(3)+')';x.beginPath();x.moveTo(pos[i][0],pos[i][1]);x.lineTo(pos[j][0],pos[j][1]);x.stroke()}}
+pos.forEach(p=>{x.fillStyle='rgba(120,240,200,'+(.35+.4*(1-pull)).toFixed(2)+')';x.beginPath();x.arc(p[0],p[1],p[2],0,6.283);x.fill()});
+if(!RM)requestAnimationFrame(fr)}
+if(RM){fr(4000)}else{requestAnimationFrame(fr)}})();
+</script>
+<div id="stk-eng" data-strx="YiKsCYeZWcgzWUutswGQwG" data-stapi="api.stacktr.ee" data-strv="affqczic7dnt" hidden></div>
+<script>
+(function(){
+  try {
+    var m = document.getElementById('stk-eng'); if(!m) return;
+    var token = m.dataset.strx, api = m.dataset.stapi; if(!token||!api) return;
+    // The owner's "this is me" proof (selfOpenCookie) has done its job by the
+    // time this runs; take it out of the address bar so a link copied from
+    // here carries nothing of it.
+    try { var su = new URL(location.href); if (su.searchParams.has('own')) { su.searchParams.delete('own'); history.replaceState(history.state, '', su.pathname + su.search + su.hash); } } catch(e){}
+    var who = m.dataset.strr || '';
+    var url = 'https://' + api + '/engagement/' + token;
+    var sid = Date.now().toString(36) + Math.random().toString(36).slice(2,10);
+    // Confirm the view: this script ran, so a browser is here. Skipped when
+    // the apex cookie says this browser belongs to the page's owner.
+    try {
+      var vid = m.dataset.strv, own = m.dataset.stro;
+      var isOwner = !!own && (';' + document.cookie).indexOf('; stk_own=' + own) >= 0 || (document.cookie.indexOf('stk_own=' + own) === 0);
+      // The owner checking their own link on another device (selfOpenCookie):
+      // the open still shows in their count, which is what the welcome email
+      // promises, but it is said to be theirs, so it sends no read receipt.
+      var isSelf = ('; ' + document.cookie).indexOf('; stk_self_' + token + '=1') >= 0;
+      if (vid && !isOwner) {
+        setTimeout(function(){
+          fetch(url + '/seen', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(isSelf ? { v: vid, self: 1 } : { v: vid }), keepalive: true, credentials: 'omit', mode: 'cors' }).catch(function(){});
+        }, 800);
+      }
+    } catch(e){}
+    var active = 0, maxScroll = 0, curDecile = 0, buckets = [0,0,0,0,0,0,0,0,0,0];
+    // --- signals: structured state the page reports back to its owner -------
+    // Page-authored via window.stacktree.signal(), plus automatic <video>
+    // progress. Only same-origin video can be measured: a Loom/YouTube iframe
+    // is another origin and its JS API needs a remote script the CSP blocks.
+    var signals = {}, custom = 0;
+    function setSignal(name, value){
+      try {
+        if (typeof name !== 'string' || !name) return;
+        name = name.slice(0, 40);
+        if (!(name in signals) && custom++ >= 20) return;
+        signals[name] = value;
+      } catch(e){}
+    }
+    window.stacktree = window.stacktree || {};
+    window.stacktree.signal = setSignal;
+    function videoStats(){
+      var vids = document.getElementsByTagName('video'), out = [];
+      for (var i = 0; i < vids.length && i < 10; i++) {
+        var v = vids[i];
+        var dur = isFinite(v.duration) && v.duration > 0 ? v.duration : 0;
+        // played is a TimeRanges of everything actually rendered, so seeking
+        // past the middle does not count as having watched it.
+        var seen = 0;
+        try { for (var j = 0; j < v.played.length; j++) seen += v.played.end(j) - v.played.start(j); } catch(e){}
+        if (!dur && !seen) continue;
+        out.push({
+          src: (v.currentSrc || v.src || '').split('/').pop().slice(0, 60),
+          duration: Math.round(dur),
+          watched: Math.round(Math.min(seen, dur || seen)),
+          percent: dur ? Math.min(100, Math.round((Math.min(seen, dur) / dur) * 100)) : 0,
+          started: seen > 0
+        });
+      }
+      return out;
+    }
+    function docH(){ return Math.max(document.body ? document.body.scrollHeight : 0, document.documentElement ? document.documentElement.scrollHeight : 0, window.innerHeight || 1); }
+    function onScroll(){
+      var h = docH(); if (h <= 0) return;
+      var top = window.pageYOffset || (document.documentElement && document.documentElement.scrollTop) || 0;
+      var vh = window.innerHeight || 0;
+      var depth = Math.round(Math.min(100, ((top + vh) / h) * 100));
+      if (depth > maxScroll) maxScroll = depth;
+      curDecile = Math.max(0, Math.min(9, Math.floor(((top + vh / 2) / h) * 10)));
+    }
+    function tick(){
+      if (document.visibilityState === 'visible' && (document.hasFocus ? document.hasFocus() : true)) {
+        if (active < 14400) { active++; buckets[curDecile]++; }
+      }
+    }
+    function flush(){
+      try {
+        var vs = videoStats();
+        if (vs.length) setSignal('video', vs);
+        var body = JSON.stringify({ sessionId: sid, activeSeconds: active, maxScroll: maxScroll, buckets: buckets, recipient: who, signals: signals });
+        // Plain keepalive fetch, NOT navigator.sendBeacon: sendBeacon always
+        // sends credentials, which fails the API's wildcard CORS preflight.
+        // credentials:'omit' keeps this a non-credentialed cross-origin POST,
+        // exactly like the feedback/reactions beacons.
+        fetch(url, { method:'POST', headers:{'content-type':'application/json'}, body: body, keepalive: true, credentials: 'omit', mode: 'cors' }).catch(function(){});
+      } catch(e){}
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    var iv = setInterval(tick, 1000);
+    var fl = setInterval(flush, 15000);
+    document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'hidden') flush(); });
+    window.addEventListener('pagehide', function(){ clearInterval(iv); clearInterval(fl); flush(); });
+  } catch(e) { /* analytics must never break the page */ }
+})();
+</script><div id="stk-mcp" data-strx="YiKsCYeZWcgzWUutswGQwG" data-stapi="api.stacktr.ee" data-fb="0" data-upd="2026-11-27T14:20:11.000Z" data-askurl="" data-md="/p/YiKsCYeZWcgzWUutswGQwG/_page.md" hidden></div>
+<script>
+(function(){
+  try {
+    var el = document.getElementById('stk-mcp');
+    if (!el) return;
+    var mc = (typeof document !== 'undefined' && document.modelContext) ||
+             (typeof navigator !== 'undefined' && navigator.modelContext);
+    if (!mc || typeof mc.registerTool !== 'function') return;
+    var tok = el.getAttribute('data-strx');
+    var api = el.getAttribute('data-stapi');
+    var canFb = el.getAttribute('data-fb') === '1';
+    var upd = el.getAttribute('data-upd') || '';
+    var askUrl = el.getAttribute('data-askurl') || '';
+    var mdUrl = el.getAttribute('data-md') || '';
+    var out = function(o){ return { content: [{ type: 'text', text: JSON.stringify(o) }] }; };
+    var reg = function(t){
+      try { Promise.resolve(mc.registerTool(t)).catch(function(){}); } catch (e) { /* never break the page */ }
+    };
+    reg({
+      name: 'stacktree_page_info',
+      description: 'Report what this page is and when it was last updated. This URL always serves the current version of the page, so a copy taken earlier may be out of date.',
+      inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      execute: function(){
+        return out({
+          title: document.title || null,
+          url: location.origin + location.pathname,
+          last_updated: upd || null,
+          is_current_version: true,
+          markdown_url: mdUrl ? location.origin + mdUrl : null,
+          can_ask: !!askUrl,
+          accepts_feedback: canFb,
+          hosted_by: 'Stacktree'
+        });
+      }
+    });
+    if (askUrl) reg({
+      name: 'stacktree_find_on_page',
+      description: 'Find the sentences on this page that mean what you are looking for, not just the ones that contain the words. Returns each matching sentence with a probability. Use it to locate where the page talks about a topic before reading it in full.',
+      inputSchema: {
+        type: 'object',
+        properties: { query: { type: 'string', description: 'What to look for, in plain words.' } },
+        required: ['query'],
+        additionalProperties: false
+      },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      execute: function(args){
+        var q = String((args && args.query) || '').trim();
+        if (!q) return out({ ok: false, error: 'A query is required.' });
+        return fetch(askUrl.replace(/_ask$/, '_find'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q }) })
+          .then(function(r){ return r.json().then(function(j){ return out(r.ok ? { ok: true, hits: j.hits, sentences: j.sentences } : { ok: false, error: j.error || 'failed' }); }); });
+      }
+    });
+    if (askUrl) reg({
+      name: 'stacktree_ask_page',
+      description: 'Ask a question about this page and get an answer drawn only from the page, with the passages it came from. Use it to check a fact on the page without reading all of it. If the page does not cover the question the answer says so.',
+      inputSchema: {
+        type: 'object',
+        properties: { question: { type: 'string', description: 'The question, in plain words.' } },
+        required: ['question'],
+        additionalProperties: false
+      },
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+      execute: function(args){
+        var q = String((args && args.question) || '').trim();
+        if (!q) return out({ ok: false, error: 'A question is required.' });
+        return fetch(askUrl, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ q: q, clientId: 'webmcp' }) })
+          .then(function(r){ return r.text().then(function(t){ return { ok: r.ok, text: t }; }); })
+          .then(function(res){
+            if (!res.ok) return out({ ok: false, error: 'The page did not answer (' + res.text.slice(0, 80) + ').' });
+            var answer = '', sources = [], grounded = false, error = null;
+            res.text.split('\n').forEach(function(l){
+              if (!l.trim()) return; var ev; try { ev = JSON.parse(l); } catch (e) { return; }
+              if (ev.t !== undefined) answer += ev.t; else if (ev.c) sources.push(ev.c); else if (ev.done) grounded = !!ev.grounded; else if (ev.error) error = ev.message || ev.error;
+            });
+            if (error) return out({ ok: false, error: error });
+            return out({ ok: true, answer: answer.trim(), grounded: grounded, sources: sources });
+          })
+          .catch(function(){ return out({ ok: false, error: 'Could not reach the page to ask.' }); });
+      }
+    });
+    if (!canFb) return;
+    reg({
+      name: 'stacktree_leave_feedback',
+      description: 'Send a comment about this page to the person who published it. Use when the reader wants to raise a correction, a question, or a change. The comment is delivered to the page owner; it does not modify the page.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          comment: { type: 'string', description: 'The comment to send to the page owner.' },
+          intent: { type: 'string', enum: ['change', 'question', 'praise'], description: 'What kind of feedback this is.' },
+          severity: { type: 'string', enum: ['low', 'medium', 'high'], description: 'How urgent it is.' }
+        },
+        required: ['comment'],
+        additionalProperties: false
+      },
+      annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true },
+      execute: function(args){
+        var a = args || {};
+        var body = { comment: String(a.comment == null ? '' : a.comment) };
+        if (a.intent) body.intent = String(a.intent);
+        if (a.severity) body.severity = String(a.severity);
+        if (!body.comment) return out({ ok: false, error: 'A comment is required.' });
+        return fetch('https://' + api + '/feedback/' + encodeURIComponent(tok), {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body)
+        }).then(function(r){
+          return r.ok ? out({ ok: true, delivered_to: 'page owner' })
+                      : out({ ok: false, error: 'Feedback was not accepted (' + r.status + ').' });
+        }).catch(function(){
+          return out({ ok: false, error: 'Could not reach Stacktree to deliver the comment.' });
+        });
+      }
+    });
+  } catch (e) { /* WebMCP must never break the page */ }
+})();
+</script><style>
+#stk-badge,#stk-badge *{letter-spacing:normal;word-spacing:normal;text-transform:none;font-style:normal;font-variant:normal;text-indent:0;white-space:nowrap;text-shadow:none;float:none}
+#stk-badge{position:fixed;z-index:2147482900;left:16px;bottom:16px;box-sizing:border-box;display:inline-flex;align-items:center;gap:9px;margin:0;padding:8px 13px 8px 9px;border:0;border-radius:13px;max-width:calc(100vw - 32px);background:rgba(16,16,20,.88);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 10px 28px rgba(0,0,0,.34);font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;transform:translateZ(0)}
+#stk-badge:hover{transform:translateY(-1px)}
+#stk-badge:focus-visible{outline:2px solid #bd9af4;outline-offset:2px}
+#stk-badge .stk-m{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:rgba(189,154,244,.16)}
+#stk-badge .stk-t{display:block;margin:0;padding:0;font-size:12px;font-weight:600;line-height:1.25;letter-spacing:-.01em;color:#fff}
+#stk-badge .stk-s{display:block;margin:0;padding:0;font-size:11px;font-weight:500;line-height:1.35;color:rgba(255,255,255,.6)}
+@media (max-width:560px){#stk-badge{gap:7px;padding:7px 12px 7px 8px;border-radius:9999px}#stk-badge .stk-m{width:20px;height:20px;border-radius:6px}#stk-badge .stk-t{font-size:12.5px}#stk-badge .stk-s{display:none}}
+@media (prefers-reduced-motion:reduce){#stk-badge:hover{transform:none}}
+@media print{#stk-badge{display:none!important}}
+</style>
+<a id="stk-badge" href="https://stacktr.ee/like/eWd6YTU4OTB0cjljcGYyYg.c2807fdd39374c72c4b38a54" target="_blank" rel="noopener noreferrer" aria-label="Make one like this. Made with Stacktree, free.">
+<span class="stk-m"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z" fill="#bd9af4"/><path d="M3 12l9 5 9-5" stroke="#bd9af4" stroke-width="2.2"/><path d="M3 16l9 5 9-5" stroke="#bd9af4" stroke-width="2.2" opacity=".45"/></svg></span>
+<span><span class="stk-t">Make one like this</span><span class="stk-s">Made with Stacktree, free</span></span></a><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a611c6beff6f6911',t:'MTc5NTc4OTI1NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a611c6beff6f6911',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
